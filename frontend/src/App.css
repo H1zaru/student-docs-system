@@ -1,0 +1,40 @@
+import { useEffect, useState } from 'react'
+import axios from 'axios'
+
+function App() {
+  const [documents, setDocuments] = useState([])
+
+  useEffect(() => {
+    axios
+      .get('http://127.0.0.1:8000/api/documents/')
+      .then((response) => {
+        setDocuments(response.data)
+      })
+      .catch((error) => {
+        console.error(error)
+      })
+  }, [])
+
+  return (
+    <div style={{ padding: '40px' }}>
+      <h1>Documents</h1>
+
+      {documents.map((doc) => (
+        <div
+          key={doc.id}
+          style={{
+            border: '1px solid gray',
+            padding: '15px',
+            marginBottom: '10px',
+          }}
+        >
+          <h3>{doc.title}</h3>
+          <p>{doc.content}</p>
+          <strong>Status: {doc.status}</strong>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default App
